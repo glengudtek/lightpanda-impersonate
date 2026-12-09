@@ -1,0 +1,35 @@
+// Read at build time; rebuild the binary after changing this file.
+// Brand settings feed both Sec-CH-UA headers and navigator.userAgentData.
+.{
+    // uaFullVersion and the full versions of automatically generated
+    // Chromium/Chrome brands in high-entropy Client Hints.
+    // The major version also drives the generated UA, low-entropy brands,
+    // GREASE brand (the synthetic Not...Brand entry), and generated brand order.
+    .full_version = "154.0.8037.97",
+
+    // Include Google Chrome alongside Chromium and GREASE in generated brands.
+    // Ignored when manual_brands is non-null.
+    .include_google_chrome_brand = true,
+
+    // Extra generated brands: .{ .{ .brand = "Example", .version = "154.1.2.3" } }.
+    // Versions stay full in high-entropy output and lose dotted minor components
+    // in low-entropy output. The generated list must contain 2 to 4 brands total.
+    // Ignored when manual_brands is non-null.
+    .additional_brands = .{},
+
+    // null generates brands automatically. A list replaces the entire brand
+    // list, including GREASE, preserving its order and ignoring the two settings
+    // above. Entries use the same .brand/.version format as additional_brands;
+    // their versions are normalized for low/high entropy in the same way.
+    .manual_brands = null,
+
+    // Default HTTP User-Agent and navigator.userAgent; null generates a Linux
+    // x86_64 Chrome/<major>.0.0.0 UA using full_version's major component.
+    // An override does not change Client Hints or the TLS/HTTP profile.
+    .user_agent = null,
+
+    // curl-impersonate profile controlling TLS and HTTP behavior.
+    // Independent of UA and Client Hints; choose a compatible profile explicitly.
+    // Override per process with --curl-impersonate <PROFILE>.
+    .curl_impersonate = "chrome154",
+}
